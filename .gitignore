@@ -1,0 +1,10 @@
+node_modules
+.dist
+dist
+data/*.sqlite
+data/*.sqlite-*
+.vite
+.env
+.env.local
+*.log
+pdf/*.pdf

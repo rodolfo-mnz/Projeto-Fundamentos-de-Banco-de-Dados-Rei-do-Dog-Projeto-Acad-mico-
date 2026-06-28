@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" agent="Codex" version="24.7.17">
+  <diagram id="rei-do-dog-der-minimo" name="DER Minimo">
+    <mxGraphModel dx="1300" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="DER - Rei do Dog" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=26;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="380" y="45" width="540" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="users" value="&lt;b&gt;USUARIOS&lt;/b&gt;&lt;hr&gt;PK id&lt;br&gt;nome&lt;br&gt;telefone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="165" width="220" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sales" value="&lt;b&gt;VENDAS&lt;/b&gt;&lt;hr&gt;PK id&lt;br&gt;FK usuario_id&lt;br&gt;forma_pagamento&lt;br&gt;total" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="520" y="165" width="240" height="155" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="products" value="&lt;b&gt;PRODUTOS&lt;/b&gt;&lt;hr&gt;PK id&lt;br&gt;nome&lt;br&gt;preco" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="470" width="220" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="items" value="&lt;b&gt;ITENS DA VENDA&lt;/b&gt;&lt;hr&gt;PK id&lt;br&gt;FK venda_id&lt;br&gt;FK produto_id&lt;br&gt;quantidade" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="960" y="305" width="240" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel-users-sales" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=16;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="users" target="sales">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel-sales-items" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=16;fontStyle=1;exitX=1;exitY=0.65;entryX=0;entryY=0.35;" edge="1" parent="1" source="sales" target="items">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rel-products-items" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=16;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" edge="1" parent="1" source="products" target="items">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="query-note" value="Consulta possivel: usuario Y comprou quantos produtos X?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#d1d5db;align=center;verticalAlign=middle;fontSize=15;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="650" width="540" height="48" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
