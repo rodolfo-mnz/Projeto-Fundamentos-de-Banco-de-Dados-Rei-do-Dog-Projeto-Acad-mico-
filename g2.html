@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rei do Dog - G2</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 22mm 16mm;
+    @bottom-center {
+      content: "Trabalho desenvolvido com auxílio de IA (ChatGPT e Claude) em todas as fases do processo — pesquisa, modelagem, escrita e revisão.";
+      font-family: Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #6b7280;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #9ca3af;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111827;
+    font-size: 11pt;
+    line-height: 1.5;
+    margin: 0;
+  }
+  h1 { color: #b91c1c; font-size: 30pt; margin: 0; }
+  h2 {
+    color: #b91c1c; font-size: 17pt;
+    border-bottom: 2px solid #fecaca; padding-bottom: 4px;
+    margin: 0 0 12px 0;
+  }
+  h3 { font-size: 12pt; margin: 14px 0 4px 0; color: #1f2937; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .page-break { page-break-before: always; }
+  section { margin-bottom: 18px; }
+
+  /* capa */
+  .cover {
+    background: #111827; color: #fff;
+    padding: 28px 26px; border-radius: 14px; margin-bottom: 22px;
+  }
+  .cover .badge {
+    display: inline-block; background: #b91c1c; color: #fff;
+    font-size: 8pt; font-weight: bold; letter-spacing: 2px;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .cover h1 { color: #fff; }
+  .cover .sub { color: #cbd5e1; font-size: 11pt; margin-top: 6px; }
+  .team {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+  }
+  .team span {
+    background: rgba(185,28,28,.18); color: #fca5a5;
+    border: 1px solid rgba(252,165,165,.35);
+    padding: 5px 12px; border-radius: 20px; font-size: 9.5pt; font-weight: bold;
+  }
+
+  /* cards de info */
+  .grid2 { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card {
+    flex: 1 1 45%; border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 12px 14px; background: #fafafa;
+  }
+  .card h3 { margin-top: 0; color: #b91c1c; }
+
+  /* SQL */
+  pre {
+    background: #0f172a; color: #e2e8f0;
+    font-family: "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: 8.5pt; line-height: 1.45;
+    padding: 12px 14px; border-radius: 8px;
+    white-space: pre-wrap; margin: 8px 0;
+  }
+  .kw { color: #f9a8d4; font-weight: bold; }
+  .cm { color: #94a3b8; font-style: italic; }
+
+  /* tabela comandos da app */
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 8px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #b91c1c; color: #fff; }
+  td code {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt;
+    background: #f1f5f9; padding: 1px 4px; border-radius: 3px; color: #b91c1c;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* DER */
+  .der-wrap { text-align: center; margin: 10px 0; }
+
+  /* telas / wireframes */
+  .screens { display: flex; gap: 16px; flex-wrap: wrap; }
+  .screen {
+    flex: 1 1 45%; border: 1px solid #e5e7eb; border-radius: 12px;
+    overflow: hidden; background: #f8fafc;
+  }
+  .screen .bar {
+    background: #111827; color: #fff; padding: 10px 12px; font-weight: bold;
+    font-size: 10pt;
+  }
+  .screen .bar small { display:block; font-weight: normal; color:#cbd5e1; font-size:8pt; }
+  .screen .body { padding: 10px 12px; font-size: 8.5pt; }
+  .prod {
+    border: 1px solid #e5e7eb; border-radius: 8px; padding: 7px 9px;
+    margin-bottom: 7px; background: #fff;
+  }
+  .prod b { display:block; }
+  .prod .price { color: #b91c1c; font-weight: bold; }
+  .pill {
+    display:inline-block; background:#fee2e2; color:#b91c1c; font-size:7.5pt;
+    font-weight:bold; padding:2px 8px; border-radius:12px;
+  }
+  .totalbox { background:#111827; color:#fff; border-radius:8px; padding:10px 12px; margin-top:8px; }
+  .totalbox .t { font-size: 14pt; font-weight: bold; color:#fca5a5; }
+  .ok { background:#064e3b; color:#d1fae5; border-radius:6px; padding:6px 9px; font-size:8pt; margin-top:6px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<div class="cover">
+  <div class="badge">PROJETO ACADÊMICO — G2</div>
+  <h1>Rei do Dog</h1>
+  <div class="sub">PDV web para uma lanchonete de hot dogs — cadastro de lanches, operação de venda e banco de dados PostgreSQL / Supabase.</div>
+  <div class="team">
+    <span>Rodolfo</span>
+    <span>Arthur Saccomori</span>
+    <span>Vinicius Campos</span>
+    <span>Pedro Mendonça</span>
+  </div>
+</div>
+
+<p style="color:#6b7280;font-size:9.5pt;margin-top:-8px;">
+  Disciplina de Fundamentos de Banco de Dados • Unilasalle • 2026/1
+</p>
+
+<!-- ===================== SOBRE ===================== -->
+<section>
+  <h2>Sobre a aplicação</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Nome e ambiente</h3>
+      <p><b>Aplicação:</b> Rei do Dog.</p>
+      <p><b>Ambiente:</b> aplicação web de PDV (ponto de venda), usada em desktop no balcão e adaptada para celular. Os dados ficam num banco PostgreSQL hospedado no Supabase.</p>
+    </div>
+    <div class="card">
+      <h3>Onde é usada</h3>
+      <p>Numa lanchonete/food truck de hot dogs, no balcão de atendimento, onde o operador registra os pedidos dos clientes e fecha a conta.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:14px;">
+    <div class="card">
+      <h3>Problema</h3>
+      <p>Os pedidos eram anotados no papel: dava erro na soma do total e no cálculo do troco, não havia controle de quais lanches estavam disponíveis no cardápio e não ficava nenhum histórico das vendas.</p>
+    </div>
+    <div class="card">
+      <h3>Necessidade / demanda</h3>
+      <p>Um sistema simples para cadastrar os lanches, montar o pedido na tela, calcular o total e o troco automaticamente e gravar a venda no banco — permitindo consultar o histórico e gerar relatórios de faturamento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DER ===================== -->
+<section class="page-break">
+  <h2>Modelo ER</h2>
+  <p>Cinco tabelas. Um cliente faz várias vendas; cada venda tem vários itens; cada item aponta para um produto; cada produto pertence a uma categoria. A tabela <b>item_venda</b> existe para resolver o relacionamento N:N entre venda e produto.</p>
+  <div class="der-wrap">
+    <svg width="640" height="470" viewBox="0 0 640 470" font-family="Arial" font-size="11">
+      <!-- entidades -->
+      <g>
+        <rect x="20" y="20" width="180" height="86" rx="6" fill="#fff" stroke="#111827" stroke-width="2"/>
+        <text x="30" y="40" font-weight="bold">CLIENTE</text>
+        <line x1="20" y1="48" x2="200" y2="48" stroke="#111827"/>
+        <text x="30" y="64"><tspan font-weight="bold" text-decoration="underline">PK</tspan> id</text>
+        <text x="30" y="79">nome</text>
+        <text x="30" y="94">telefone</text>
+      </g>
+      <g>
+        <rect x="440" y="20" width="180" height="86" rx="6" fill="#fff" stroke="#111827" stroke-width="2"/>
+        <text x="450" y="40" font-weight="bold">CATEGORIA</text>
+        <line x1="440" y1="48" x2="620" y2="48" stroke="#111827"/>
+        <text x="450" y="64"><tspan font-weight="bold" text-decoration="underline">PK</tspan> id</text>
+        <text x="450" y="79">nome</text>
+        <text x="450" y="94">descricao</text>
+      </g>
+      <g>
+        <rect x="20" y="210" width="200" height="135" rx="6" fill="#fff" stroke="#111827" stroke-width="2"/>
+        <text x="30" y="230" font-weight="bold">VENDA</text>
+        <line x1="20" y1="238" x2="220" y2="238" stroke="#111827"/>
+        <text x="30" y="254"><tspan font-weight="bold" text-decoration="underline">PK</tspan> id</text>
+        <text x="30" y="269"><tspan font-style="italic">FK</tspan> cliente_id</text>
+        <text x="30" y="284">forma_pagamento</text>
+        <text x="30" y="299">total</text>
+        <text x="30" y="314">valor_recebido</text>
+        <text x="30" y="329">troco · data_venda</text>
+      </g>
+      <g>
+        <rect x="420" y="210" width="200" height="135" rx="6" fill="#fff" stroke="#111827" stroke-width="2"/>
+        <text x="430" y="230" font-weight="bold">PRODUTO</text>
+        <line x1="420" y1="238" x2="620" y2="238" stroke="#111827"/>
+        <text x="430" y="254"><tspan font-weight="bold" text-decoration="underline">PK</tspan> id</text>
+        <text x="430" y="269">nome</text>
+        <text x="430" y="284">preco · descricao</text>
+        <text x="430" y="299">ativo</text>
+        <text x="430" y="314"><tspan font-style="italic">FK</tspan> categoria_id</text>
+      </g>
+      <g>
+        <rect x="220" y="370" width="200" height="90" rx="6" fill="#fff" stroke="#111827" stroke-width="2"/>
+        <text x="230" y="390" font-weight="bold">ITEM_VENDA</text>
+        <line x1="220" y1="398" x2="420" y2="398" stroke="#111827"/>
+        <text x="230" y="414"><tspan font-weight="bold" text-decoration="underline">PK</tspan> id · <tspan font-style="italic">FK</tspan> venda_id</text>
+        <text x="230" y="429"><tspan font-style="italic">FK</tspan> produto_id · quantidade</text>
+        <text x="230" y="444">preco_unitario · subtotal</text>
+      </g>
+      <!-- relacionamentos 1:N -->
+      <line x1="110" y1="106" x2="110" y2="210" stroke="#111827" stroke-width="1.5"/>
+      <text x="118" y="162" fill="#b91c1c" font-weight="bold">1:N</text>
+      <line x1="530" y1="106" x2="530" y2="210" stroke="#111827" stroke-width="1.5"/>
+      <text x="538" y="162" fill="#b91c1c" font-weight="bold">1:N</text>
+      <line x1="120" y1="345" x2="240" y2="395" stroke="#111827" stroke-width="1.5"/>
+      <text x="150" y="372" fill="#b91c1c" font-weight="bold">1:N</text>
+      <line x1="520" y1="345" x2="400" y2="395" stroke="#111827" stroke-width="1.5"/>
+      <text x="455" y="372" fill="#b91c1c" font-weight="bold">1:N</text>
+    </svg>
+  </div>
+  <p style="font-size:9pt;color:#6b7280;"><b>PK</b> = chave primária &nbsp;·&nbsp; <i>FK</i> = chave estrangeira &nbsp;·&nbsp; cardinalidade 1:N.</p>
+</section>
+
+<!-- ===================== SQL: CRIAÇÃO ===================== -->
+<section class="page-break">
+  <h2>SQL — Criação das tabelas</h2>
+<pre><span class="cm">-- quem compra no balcao</span>
+<span class="kw">CREATE TABLE</span> cliente (
+    id       SERIAL <span class="kw">PRIMARY KEY</span>,
+    nome     VARCHAR(120) <span class="kw">NOT NULL</span>,
+    telefone VARCHAR(20)
+);
+
+<span class="cm">-- agrupa os lanches (Tradicional, Especial, Vegano...)</span>
+<span class="kw">CREATE TABLE</span> categoria (
+    id        SERIAL <span class="kw">PRIMARY KEY</span>,
+    nome      VARCHAR(60) <span class="kw">NOT NULL</span>,
+    descricao VARCHAR(200)
+);
+
+<span class="cm">-- os lanches do cardapio. ativo diz se aparece no PDV</span>
+<span class="kw">CREATE TABLE</span> produto (
+    id           SERIAL <span class="kw">PRIMARY KEY</span>,
+    nome         VARCHAR(120) <span class="kw">NOT NULL</span>,
+    preco        NUMERIC(10,2) <span class="kw">NOT NULL CHECK</span> (preco &gt;= 0),
+    descricao    VARCHAR(255),
+    ativo        BOOLEAN <span class="kw">NOT NULL DEFAULT</span> TRUE,
+    categoria_id INTEGER <span class="kw">NOT NULL REFERENCES</span> categoria (id)
+);
+
+<span class="cm">-- cabecalho da venda: pagamento, total e troco</span>
+<span class="kw">CREATE TABLE</span> venda (
+    id              SERIAL <span class="kw">PRIMARY KEY</span>,
+    cliente_id      INTEGER <span class="kw">NOT NULL REFERENCES</span> cliente (id),
+    forma_pagamento VARCHAR(10) <span class="kw">NOT NULL</span>
+                    <span class="kw">CHECK</span> (forma_pagamento <span class="kw">IN</span> ('dinheiro', 'cartao', 'pix')),
+    total           NUMERIC(10,2) <span class="kw">NOT NULL</span>,
+    valor_recebido  NUMERIC(10,2),
+    troco           NUMERIC(10,2) <span class="kw">NOT NULL DEFAULT</span> 0,
+    data_venda      DATE <span class="kw">NOT NULL DEFAULT</span> CURRENT_DATE
+);
+
+<span class="cm">-- itens de cada venda. guarda o preco do momento da venda</span>
+<span class="kw">CREATE TABLE</span> item_venda (
+    id             SERIAL <span class="kw">PRIMARY KEY</span>,
+    venda_id       INTEGER <span class="kw">NOT NULL REFERENCES</span> venda (id) <span class="kw">ON DELETE CASCADE</span>,
+    produto_id     INTEGER <span class="kw">NOT NULL REFERENCES</span> produto (id),
+    quantidade     INTEGER <span class="kw">NOT NULL CHECK</span> (quantidade &gt; 0),
+    preco_unitario NUMERIC(10,2) <span class="kw">NOT NULL</span>,
+    subtotal       NUMERIC(10,2) <span class="kw">NOT NULL</span>
+);</pre>
+</section>
+
+<!-- ===================== SQL: INSERÇÃO ===================== -->
+<section class="page-break">
+  <h2>SQL — Inserção nas tabelas</h2>
+<pre><span class="kw">INSERT INTO</span> categoria (nome, descricao) <span class="kw">VALUES</span>
+    ('Tradicional', 'Lanches classicos da casa'),
+    ('Especial',    'Lanches especiais com ingredientes extras'),
+    ('Vegano',      'Lanches sem ingredientes de origem animal');
+
+<span class="kw">INSERT INTO</span> produto (nome, preco, descricao, ativo, categoria_id) <span class="kw">VALUES</span>
+    ('Beagle',    18.90, 'Pao, salsicha, molho da casa e batata palha',  TRUE,  1),
+    ('Husky',     22.50, 'Pao, salsicha, cheddar, bacon e batata palha', TRUE,  2),
+    ('Dachshund', 20.00, 'Pao, salsicha, vinagrete e milho',             TRUE,  2),
+    ('Pug',       16.90, 'Pao, salsicha e molho da casa',                FALSE, 1),
+    ('Poodle',    19.00, 'Pao, salsicha vegetal e molho vegano',         TRUE,  3),
+    ('Bulldog',   25.00, 'Pao, salsicha, cheddar, bacon e ovo',          TRUE,  2);
+
+<span class="kw">INSERT INTO</span> cliente (nome, telefone) <span class="kw">VALUES</span>
+    ('Maria Souza',  '48 99999-1111'),
+    ('Joao Pereira', '48 98888-2222'),
+    ('Carlos Lima',  '48 97777-3333'),
+    ('Ana Teste',    '48 96666-4444');
+
+<span class="kw">INSERT INTO</span> venda (cliente_id, forma_pagamento, total, valor_recebido, troco) <span class="kw">VALUES</span>
+    (1, 'dinheiro', 60.30, 70.00, 9.70),
+    (2, 'pix',      20.00, NULL,  0),
+    (3, 'cartao',   69.00, NULL,  0);
+
+<span class="kw">INSERT INTO</span> item_venda (venda_id, produto_id, quantidade, preco_unitario, subtotal) <span class="kw">VALUES</span>
+    (1, 1, 2, 18.90, 37.80),   <span class="cm">-- 2x Beagle</span>
+    (1, 2, 1, 22.50, 22.50),   <span class="cm">-- 1x Husky</span>
+    (2, 3, 1, 20.00, 20.00),   <span class="cm">-- 1x Dachshund</span>
+    (3, 5, 1, 19.00, 19.00),   <span class="cm">-- 1x Poodle</span>
+    (3, 6, 2, 25.00, 50.00);   <span class="cm">-- 2x Bulldog</span></pre>
+</section>
+
+<!-- ===================== SQL: CONSULTA ===================== -->
+<section class="page-break">
+  <h2>SQL — Consulta nas tabelas</h2>
+<pre><span class="cm">-- cardapio que aparece no PDV (so produtos ativos), por categoria</span>
+<span class="kw">SELECT</span> cat.nome <span class="kw">AS</span> categoria, p.nome <span class="kw">AS</span> produto, p.preco
+<span class="kw">FROM</span>   produto p
+<span class="kw">JOIN</span>   categoria cat <span class="kw">ON</span> cat.id = p.categoria_id
+<span class="kw">WHERE</span>  p.ativo = TRUE
+<span class="kw">ORDER BY</span> cat.nome, p.nome;
+
+<span class="cm">-- ranking de produtos: quanto cada lanche vendeu</span>
+<span class="kw">SELECT</span> p.nome <span class="kw">AS</span> produto,
+       <span class="kw">SUM</span>(iv.quantidade) <span class="kw">AS</span> unidades,
+       <span class="kw">SUM</span>(iv.subtotal)   <span class="kw">AS</span> faturamento
+<span class="kw">FROM</span>   item_venda iv
+<span class="kw">JOIN</span>   produto p <span class="kw">ON</span> p.id = iv.produto_id
+<span class="kw">GROUP BY</span> p.nome
+<span class="kw">ORDER BY</span> faturamento <span class="kw">DESC</span>;
+
+<span class="cm">-- faturamento e ticket medio por forma de pagamento</span>
+<span class="kw">SELECT</span> forma_pagamento,
+       <span class="kw">COUNT</span>(*)   <span class="kw">AS</span> qtd_vendas,
+       <span class="kw">SUM</span>(total) <span class="kw">AS</span> total_faturado,
+       <span class="kw">ROUND</span>(<span class="kw">AVG</span>(total), 2) <span class="kw">AS</span> ticket_medio
+<span class="kw">FROM</span>   venda
+<span class="kw">GROUP BY</span> forma_pagamento
+<span class="kw">ORDER BY</span> total_faturado <span class="kw">DESC</span>;
+
+<span class="cm">-- quantas unidades de um produto um cliente comprou</span>
+<span class="kw">SELECT</span> c.nome <span class="kw">AS</span> cliente, p.nome <span class="kw">AS</span> produto,
+       <span class="kw">SUM</span>(iv.quantidade) <span class="kw">AS</span> unidades_compradas
+<span class="kw">FROM</span>   cliente c
+<span class="kw">JOIN</span>   venda v       <span class="kw">ON</span> v.cliente_id = c.id
+<span class="kw">JOIN</span>   item_venda iv <span class="kw">ON</span> iv.venda_id  = v.id
+<span class="kw">JOIN</span>   produto p     <span class="kw">ON</span> p.id         = iv.produto_id
+<span class="kw">WHERE</span>  c.nome = 'Maria Souza' <span class="kw">AND</span> p.nome = 'Beagle'
+<span class="kw">GROUP BY</span> c.nome, p.nome;</pre>
+</section>
+
+<!-- ===================== SQL: ALTERAÇÃO + APAGAR ===================== -->
+<section class="page-break">
+  <h2>SQL — Alteração nas tabelas</h2>
+<pre><span class="cm">-- reajuste de preco de um lanche</span>
+<span class="kw">UPDATE</span> produto <span class="kw">SET</span> preco = 19.90 <span class="kw">WHERE</span> nome = 'Beagle';
+
+<span class="cm">-- tira um lanche do cardapio (some do PDV)</span>
+<span class="kw">UPDATE</span> produto <span class="kw">SET</span> ativo = FALSE <span class="kw">WHERE</span> nome = 'Dachshund';
+
+<span class="cm">-- atualiza o telefone de um cliente</span>
+<span class="kw">UPDATE</span> cliente <span class="kw">SET</span> telefone = '48 99999-0000' <span class="kw">WHERE</span> nome = 'Maria Souza';
+
+<span class="cm">-- atualiza a descricao de uma categoria</span>
+<span class="kw">UPDATE</span> categoria <span class="kw">SET</span> descricao = 'Lanches especiais com porcoes maiores'
+<span class="kw">WHERE</span> nome = 'Especial';</pre>
+
+  <h2 style="margin-top:18px;">SQL — Apagar dados nas tabelas</h2>
+<pre><span class="cm">-- apaga um lanche que nao e mais servido (Pug ja estava inativo e nunca foi vendido)</span>
+<span class="kw">DELETE FROM</span> produto <span class="kw">WHERE</span> nome = 'Pug';
+
+<span class="cm">-- cancela uma venda inteira. o ON DELETE CASCADE apaga os itens dela junto</span>
+<span class="kw">DELETE FROM</span> venda <span class="kw">WHERE</span> id = 2;
+
+<span class="cm">-- cliente que pediu pra ser descadastrado (Ana Teste nao tem nenhuma venda)</span>
+<span class="kw">DELETE FROM</span> cliente <span class="kw">WHERE</span> nome = 'Ana Teste';</pre>
+</section>
+
+<!-- ===================== COMANDOS DA APLICAÇÃO ===================== -->
+<section class="page-break">
+  <h2>Comandos SQL usados pela aplicação</h2>
+  <p>Cada ação que o operador faz na tela dispara um comando SQL no banco:</p>
+  <table>
+    <tr><th>Ação na tela</th><th>Comando SQL</th></tr>
+    <tr>
+      <td>Cadastrar um novo lanche</td>
+      <td><code>INSERT INTO produto (...)</code></td>
+    </tr>
+    <tr>
+      <td>Editar preço / descrição de um lanche</td>
+      <td><code>UPDATE produto SET ... WHERE id = ?</code></td>
+    </tr>
+    <tr>
+      <td>Ativar / desativar um lanche no PDV</td>
+      <td><code>UPDATE produto SET ativo = ? WHERE id = ?</code></td>
+    </tr>
+    <tr>
+      <td>Carregar o cardápio do PDV</td>
+      <td><code>SELECT ... FROM produto WHERE ativo = TRUE</code></td>
+    </tr>
+    <tr>
+      <td>Finalizar uma venda (gravar o pedido)</td>
+      <td><code>INSERT INTO venda (...)</code> + <code>INSERT INTO item_venda (...)</code></td>
+    </tr>
+    <tr>
+      <td>Ver o histórico / detalhe de uma venda</td>
+      <td><code>SELECT ... FROM venda JOIN item_venda ...</code></td>
+    </tr>
+    <tr>
+      <td>Relatórios (faturamento, ranking, ticket médio)</td>
+      <td><code>SELECT ... GROUP BY ...</code></td>
+    </tr>
+  </table>
+</section>
+
+<!-- ===================== TELAS ===================== -->
+<section class="page-break">
+  <h2>Telas da aplicação</h2>
+  <div class="screens">
+    <div class="screen">
+      <div class="bar">Rei do Dog — PDV<small>Escolha os lanches e finalize a venda com troco</small></div>
+      <div class="body">
+        <div class="prod"><b>Beagle</b><span>Tradicional</span><div class="price">R$ 18,90</div><span class="pill">Adicionar</span></div>
+        <div class="prod"><b>Husky</b><span>Especial</span><div class="price">R$ 22,50</div><span class="pill">Adicionar</span></div>
+        <div class="prod" style="border-color:#fecaca;background:#fef2f2;">
+          <b>Carrinho</b>
+          <div>2x Beagle — <b>R$ 37,80</b></div>
+          <div>1x Husky — <b>R$ 22,50</b></div>
+        </div>
+        <div>Pagamento: <span class="pill">Dinheiro</span> · recebido R$ 70,00</div>
+        <div class="totalbox">
+          <div>Total <span class="t">R$ 60,30</span></div>
+          <div>Troco: R$ 9,70</div>
+          <div class="ok">Venda registrada com sucesso no Supabase.</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen">
+      <div class="bar">Rei do Dog — Cadastro de lanches<small>Cadastro, edição e ativação dos produtos</small></div>
+      <div class="body">
+        <div class="prod">
+          <b>Nome do lanche</b><div>Beagle</div>
+          <b style="margin-top:6px;">Categoria</b><div>Tradicional</div>
+          <b style="margin-top:6px;">Preço</b><div>R$ 18,90</div>
+          <span class="pill" style="margin-top:6px;">Produto ativo no PDV</span>
+        </div>
+        <div class="prod"><b>Beagle</b> — R$ 18,90 <span class="pill">Ativo</span></div>
+        <div class="prod"><b>Husky</b> — R$ 22,50 <span class="pill">Ativo</span></div>
+        <div class="prod"><b>Pug</b> — R$ 16,90 <span class="pill" style="background:#e5e7eb;color:#6b7280;">Inativo</span></div>
+        <div class="totalbox" style="text-align:center;">SALVAR ALTERAÇÕES</div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:9pt;color:#6b7280;margin-top:10px;">A aplicação também tem versão mobile do PDV, com a mesma operação adaptada para telas menores.</p>
+</section>
+
+</body>
+</html>

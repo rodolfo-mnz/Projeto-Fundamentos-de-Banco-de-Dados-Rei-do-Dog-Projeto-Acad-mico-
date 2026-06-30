@@ -1,44 +1,60 @@
-<mxfile host="app.diagrams.net" agent="Codex" version="24.7.17">
-  <diagram id="rei-do-dog-der-minimo" name="DER Minimo">
-    <mxGraphModel dx="1300" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="760" math="0" shadow="0">
+<mxfile host="app.diagrams.net" agent="Claude" version="24.7.17">
+  <diagram id="rei-do-dog-der" name="DER Rei do Dog">
+    <mxGraphModel dx="1300" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1350" pageHeight="820" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
 
-        <mxCell id="title" value="DER - Rei do Dog" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=26;fontColor=#111827;" vertex="1" parent="1">
-          <mxGeometry x="380" y="45" width="540" height="50" as="geometry"/>
+        <mxCell id="title" value="DER - Rei do Dog (PostgreSQL local)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=26;fontColor=#b91c1c;" vertex="1" parent="1">
+          <mxGeometry x="400" y="30" width="560" height="50" as="geometry"/>
         </mxCell>
 
-        <mxCell id="users" value="&lt;b&gt;USUARIOS&lt;/b&gt;&lt;hr&gt;PK id&lt;br&gt;nome&lt;br&gt;telefone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="80" y="165" width="220" height="140" as="geometry"/>
+        <!-- ENTIDADES -->
+        <mxCell id="cliente" value="&lt;b&gt;CLIENTE&lt;/b&gt;&lt;hr&gt;&lt;u&gt;PK&lt;/u&gt; id&lt;br&gt;nome&lt;br&gt;telefone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=14;fontColor=#111827;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="240" height="120" as="geometry"/>
         </mxCell>
 
-        <mxCell id="sales" value="&lt;b&gt;VENDAS&lt;/b&gt;&lt;hr&gt;PK id&lt;br&gt;FK usuario_id&lt;br&gt;forma_pagamento&lt;br&gt;total" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="520" y="165" width="240" height="155" as="geometry"/>
+        <mxCell id="venda" value="&lt;b&gt;VENDA&lt;/b&gt;&lt;hr&gt;&lt;u&gt;PK&lt;/u&gt; id&lt;br&gt;&lt;i&gt;FK&lt;/i&gt; cliente_id&lt;br&gt;forma_pagamento&lt;br&gt;total&lt;br&gt;valor_recebido&lt;br&gt;troco&lt;br&gt;data_venda" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=14;fontColor=#111827;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="400" width="260" height="210" as="geometry"/>
         </mxCell>
 
-        <mxCell id="products" value="&lt;b&gt;PRODUTOS&lt;/b&gt;&lt;hr&gt;PK id&lt;br&gt;nome&lt;br&gt;preco" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="80" y="470" width="220" height="140" as="geometry"/>
+        <mxCell id="item_venda" value="&lt;b&gt;ITEM_VENDA&lt;/b&gt;&lt;hr&gt;&lt;u&gt;PK&lt;/u&gt; id&lt;br&gt;&lt;i&gt;FK&lt;/i&gt; venda_id&lt;br&gt;&lt;i&gt;FK&lt;/i&gt; produto_id&lt;br&gt;quantidade&lt;br&gt;preco_unitario&lt;br&gt;subtotal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=14;fontColor=#111827;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="410" width="250" height="190" as="geometry"/>
         </mxCell>
 
-        <mxCell id="items" value="&lt;b&gt;ITENS DA VENDA&lt;/b&gt;&lt;hr&gt;PK id&lt;br&gt;FK venda_id&lt;br&gt;FK produto_id&lt;br&gt;quantidade" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=center;verticalAlign=middle;fontSize=16;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="960" y="305" width="240" height="170" as="geometry"/>
+        <mxCell id="produto" value="&lt;b&gt;PRODUTO&lt;/b&gt;&lt;hr&gt;&lt;u&gt;PK&lt;/u&gt; id&lt;br&gt;nome&lt;br&gt;preco&lt;br&gt;descricao&lt;br&gt;ativo&lt;br&gt;&lt;i&gt;FK&lt;/i&gt; categoria_id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=14;fontColor=#111827;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="400" width="250" height="210" as="geometry"/>
         </mxCell>
 
-        <mxCell id="rel-users-sales" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=16;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="users" target="sales">
+        <mxCell id="categoria" value="&lt;b&gt;CATEGORIA&lt;/b&gt;&lt;hr&gt;&lt;u&gt;PK&lt;/u&gt; id&lt;br&gt;nome&lt;br&gt;descricao" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#111827;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;fontSize=14;fontColor=#111827;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="120" width="240" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- RELACIONAMENTOS (todos 1:N) -->
+        <mxCell id="rel-cliente-venda" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=14;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cliente" target="venda">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
-        <mxCell id="rel-sales-items" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=16;fontStyle=1;exitX=1;exitY=0.65;entryX=0;entryY=0.35;" edge="1" parent="1" source="sales" target="items">
+        <mxCell id="rel-venda-item" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=14;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="venda" target="item_venda">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
-        <mxCell id="rel-products-items" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=16;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" edge="1" parent="1" source="products" target="items">
+        <mxCell id="rel-produto-item" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=14;fontStyle=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="produto" target="item_venda">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
-        <mxCell id="query-note" value="Consulta possivel: usuario Y comprou quantos produtos X?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#d1d5db;align=center;verticalAlign=middle;fontSize=15;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="380" y="650" width="540" height="48" as="geometry"/>
+        <mxCell id="rel-categoria-produto" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#111827;strokeWidth=2;labelBackgroundColor=#ffffff;fontSize=14;fontStyle=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="categoria" target="produto">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- LEGENDA -->
+        <mxCell id="legend" value="&lt;b&gt;Legenda&lt;/b&gt;&lt;br&gt;&lt;u&gt;PK&lt;/u&gt; = chave primaria&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;i&gt;FK&lt;/i&gt; = chave estrangeira&lt;br&gt;Cardinalidade 1:N (notacao pe-de-galinha)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#d1d5db;align=left;verticalAlign=middle;spacingLeft=12;fontSize=13;fontColor=#111827;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="540" y="120" width="370" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- NOTA DE CONSULTA -->
+        <mxCell id="query-note" value="Consulta possivel: o cliente Y comprou quantas unidades do produto X?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#fecaca;align=center;verticalAlign=middle;fontSize=14;fontColor=#b91c1c;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="540" y="650" width="540" height="48" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
